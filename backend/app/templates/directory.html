@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Employee Directory — NEXORA Corporate Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Employee Directory</h1>
+        <p class="muted">Internal corporate directory for NEXORA Technologies.</p>
+    </div>
+</div>
+
+<section class="card">
+    <form method="get" action="/directory" class="search-bar" id="directorySearchForm">
+        <input type="text" name="q" id="directorySearchInput" value="{{ q }}" placeholder="Search by name, department, or position...">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if q %}
+            <a href="/directory" class="btn btn-ghost">Reset</a>
+        {% endif %}
+    </form>
+
+    {% if db_error %}
+    <div class="alert alert-error">
+        <strong>Query Error:</strong> {{ db_error }}
+    </div>
+    {% endif %}
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Corporate Email</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>EMP-{{ emp.employee_id }}</td>
+                <td>{{ emp.first_name }} {{ emp.last_name }}</td>
+                <td>{{ emp.corporate_email }}</td>
+                <td>{{ emp.department }}</td>
+                <td>{{ emp.position }}</td>
+                <td><a href="/employees/{{ emp.employee_id }}" class="btn btn-secondary btn-sm">View Profile</a></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="muted center">No matching employee records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

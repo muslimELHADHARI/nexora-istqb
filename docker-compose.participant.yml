@@ -1,0 +1,77 @@
+services:
+  nexora-db:
+    image: postgres:16-alpine
+    container_name: nexora-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nexora_portal}
+      POSTGRES_USER: ${POSTGRES_USER:-nexora_pg_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexora_pg_admin_init_pass_2026}
+      NEXORA_DB_APP_USER: ${NEXORA_DB_APP_USER:-nexora_app}
+      NEXORA_DB_APP_PASSWORD: ${NEXORA_DB_APP_PASSWORD:-nexora_app_runtime_pass_2026}
+    volumes:
+      - nexora_pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init/01-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./infra/postgres/init/02-schema.sql:/opt/nexora/schema.sql:ro
+    networks:
+      - nexora_db_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexora_pg_admin} -d ${POSTGRES_DB:-nexora_portal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  nexora-api:
+    image: ${DOCKER_NAMESPACE:-nexora}/nexora-api:${NEXORA_VERSION:-v1}
+    container_name: nexora-api
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: ${FLASK_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:-nexora-lab-v1-dev-secret-change-in-env}
+      DB_HOST: nexora-db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-nexora_portal}
+      DB_USER: ${NEXORA_DB_APP_USER:-nexora_app}
+      DB_PASSWORD: ${NEXORA_DB_APP_PASSWORD:-nexora_app_runtime_pass_2026}
+    depends_on:
+      nexora-db:
+        condition: service_healthy
+    networks:
+      - nexora_app_net
+      - nexora_db_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  nexora-web:
+    image: ${DOCKER_NAMESPACE:-nexora}/nexora-web:${NEXORA_VERSION:-v1}
+    container_name: nexora-web
+    restart: unless-stopped
+    ports:
+      - "${NEXORA_BIND_IP:-127.0.0.1}:${NEXORA_PORT:-8080}:8080"
+    depends_on:
+      nexora-api:
+        condition: service_healthy
+    networks:
+      - nexora_app_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  nexora_app_net:
+    driver: bridge
+  nexora_db_net:
+    driver: bridge
+    internal: true
+
+volumes:
+  nexora_pgdata:
+    name: nexora_pgdata

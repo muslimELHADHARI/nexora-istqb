@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}My Profile — NEXORA Corporate Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>My Employee Profile</h1>
+        <p class="muted">Update your permitted contact details and public work bio.</p>
+    </div>
+    <span class="badge badge-{{ current_user.role }}">{{ current_user.role|upper }}</span>
+</div>
+
+<div id="profileAlert"></div>
+
+<section class="grid-2">
+    <div class="card">
+        <h2>Editable Personal Details</h2>
+        <form id="profileForm" class="form-stack">
+            <div class="form-group">
+                <label for="personal_phone">Personal Phone</label>
+                <input type="text" id="personal_phone" name="personal_phone" value="{{ current_user.personal_phone }}" required>
+            </div>
+            <div class="form-group">
+                <label for="bio">Public Work Bio</label>
+                <textarea id="bio" name="bio" rows="4">{{ current_user.bio }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>System &amp; HR-Managed Fields (Read-Only)</h2>
+        <div class="form-stack">
+            <div class="form-group">
+                <label>Employee ID</label>
+                <input type="text" value="EMP-{{ current_user.employee_id }}" disabled>
+            </div>
+            <div class="form-group">
+                <label>Department</label>
+                <input type="text" id="ro_department" value="{{ current_user.department }}" disabled>
+            </div>
+            <div class="form-group">
+                <label>Position</label>
+                <input type="text" id="ro_position" value="{{ current_user.position }}" disabled>
+            </div>
+            <div class="form-group">
+                <label>Monthly Salary (TND)</label>
+                <input type="text" id="ro_salary" value="{{ '%.2f'|format(current_user.salary) }}" disabled>
+            </div>
+            <div class="form-group">
+                <label>Assigned Role</label>
+                <input type="text" id="ro_role" value="{{ current_user.role }}" disabled>
+            </div>
+            <div class="form-group">
+                <label>HR Notes</label>
+                <textarea rows="2" disabled>{{ current_user.hr_notes }}</textarea>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NEXORA Corporate Portal{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-mark">NX</span>
+                <span>NEXORA <small>Corporate Portal</small></span>
+            </a>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                {% if current_user %}
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/directory">Directory</a>
+                    <a href="/profile">My Profile</a>
+                    {% if current_user.role in ('manager', 'admin') %}
+                        <a href="/manager">Team</a>
+                    {% endif %}
+                    {% if current_user.role == 'admin' %}
+                        <a href="/admin" class="nav-admin">Admin</a>
+                    {% endif %}
+                    <form action="/logout" method="post" class="inline-form">
+                        <button type="submit" class="btn btn-ghost btn-sm">Logout ({{ current_user.username }})</button>
+                    </form>
+                {% else %}
+                    <a href="/login" class="btn btn-primary btn-sm">Employee Sign In</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>NEXORA Technologies &middot; Tunis, Tunisia &middot; Internal Portal v1 (Pre-Production Assessment Build)</span>
+            <span>API Status: <a href="/api/health">/api/health</a></span>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

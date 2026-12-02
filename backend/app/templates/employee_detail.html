@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ emp.first_name }} {{ emp.last_name }} — NEXORA Corporate Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ emp.first_name }} {{ emp.last_name }}</h1>
+        <p class="muted">EMP-{{ emp.employee_id }} &middot; {{ emp.position }} &middot; {{ emp.department }}</p>
+    </div>
+    <a href="/directory" class="btn btn-secondary btn-sm">&larr; Back to Directory</a>
+</div>
+
+<section class="grid-2">
+    <div class="card">
+        <h2>Public Directory Information</h2>
+        <dl class="kv-list">
+            <dt>Employee ID</dt><dd>EMP-{{ emp.employee_id }}</dd>
+            <dt>Corporate Email</dt><dd>{{ emp.corporate_email }}</dd>
+            <dt>Department</dt><dd>{{ emp.department }}</dd>
+            <dt>Position</dt><dd>{{ emp.position }}</dd>
+            <dt>Role</dt><dd>{{ emp.role }}</dd>
+            <dt>Bio / Work Note</dt><dd>{{ emp.bio | safe }}</dd>
+        </dl>
+    </div>
+
+    <div class="card">
+        <h2>Confidential HR Information</h2>
+        {% if can_view_confidential %}
+            <dl class="kv-list">
+                <dt>Personal Phone</dt><dd>{{ emp.personal_phone }}</dd>
+                <dt>Monthly Salary</dt><dd>{{ "%.2f"|format(emp.salary) }} TND</dd>
+                <dt>HR Notes</dt><dd>{{ emp.hr_notes }}</dd>
+            </dl>
+        {% else %}
+            <div class="notice-box muted">
+                Confidential fields (personal phone, salary, HR notes) are restricted to the record owner and HR/IT administrators.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

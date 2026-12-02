@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}NEXORA Technologies — Corporate Portal{% endblock %}
+{% block content %}
+<section class="hero card">
+    <div class="hero-badge">Pre-Production Release v1</div>
+    <h1>NEXORA Corporate Portal</h1>
+    <p class="lead">
+        Centralized enterprise platform for employee profiles, internal directory lookup,
+        department coordination, and HR/IT administration at NEXORA Technologies (Tunis, Tunisia).
+    </p>
+    <div class="hero-actions">
+        {% if current_user %}
+            <a href="/dashboard" class="btn btn-primary">Go to My Dashboard</a>
+            <a href="/directory" class="btn btn-secondary">Browse Employee Directory</a>
+        {% else %}
+            <a href="/login" class="btn btn-primary">Sign In to Corporate Portal</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="grid-3">
+    <div class="card stat-card">
+        <div class="stat-label">Active Workforce</div>
+        <div class="stat-value">{{ emp_count }}</div>
+        <div class="stat-sub">Verified employee records</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Headquarters</div>
+        <div class="stat-value">Tunis</div>
+        <div class="stat-sub">Enterprise Technology &amp; Digital Solutions</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Departments</div>
+        <div class="stat-value">{{ departments|length }}</div>
+        <div class="stat-sub">Cross-functional business units</div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Organizational Units</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Headcount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept in departments %}
+            <tr>
+                <td>{{ dept.department }}</td>
+                <td>{{ dept.cnt }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

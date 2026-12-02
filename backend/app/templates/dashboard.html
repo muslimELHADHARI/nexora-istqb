@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — NEXORA Corporate Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Welcome, {{ current_user.first_name }} {{ current_user.last_name }}</h1>
+        <p class="muted">{{ current_user.position }} &middot; {{ current_user.department }}</p>
+    </div>
+    <span class="badge badge-{{ current_user.role }}">{{ current_user.role|upper }}</span>
+</div>
+
+<section class="grid-3">
+    <div class="card stat-card">
+        <div class="stat-label">Employee ID</div>
+        <div class="stat-value">EMP-{{ current_user.employee_id }}</div>
+        <div class="stat-sub">{{ current_user.corporate_email }}</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Department Headcount</div>
+        <div class="stat-value">{{ dept_count }}</div>
+        <div class="stat-sub">{{ current_user.department }}</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-label">Company Directory</div>
+        <div class="stat-value">{{ total_count }}</div>
+        <div class="stat-sub">Employees across NEXORA</div>
+    </div>
+</section>
+
+<section class="grid-2">
+    <div class="card">
+        <h2>Account &amp; Profile Summary</h2>
+        <dl class="kv-list">
+            <dt>Username</dt><dd>{{ current_user.username }}</dd>
+            <dt>Role</dt><dd>{{ current_user.role }}</dd>
+            <dt>Account Status</dt><dd>{{ current_user.account_status }}</dd>
+            <dt>Personal Phone</dt><dd>{{ current_user.personal_phone }}</dd>
+            <dt>Monthly Salary</dt><dd>{{ "%.2f"|format(current_user.salary) }} TND</dd>
+            <dt>Public Bio</dt><dd>{{ current_user.bio | safe }}</dd>
+        </dl>
+        <div class="card-actions">
+            <a href="/profile" class="btn btn-primary btn-sm">Edit My Profile</a>
+            <a href="/directory" class="btn btn-secondary btn-sm">Open Directory</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>HR Record &amp; Quick Navigation</h2>
+        <div class="notice-box">
+            <strong>Confidential HR Notes:</strong>
+            <p>{{ current_user.hr_notes }}</p>
+        </div>
+        <ul class="quick-links">
+            <li><a href="/directory">Search Employee Directory</a></li>
+            <li><a href="/profile">Manage Personal Contact &amp; Bio</a></li>
+            {% if current_user.role in ('manager', 'admin') %}
+                <li><a href="/manager">View Department Team Roster</a></li>
+            {% endif %}
+            {% if current_user.role == 'admin' %}
+                <li><a href="/admin">Open Administrator Console</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

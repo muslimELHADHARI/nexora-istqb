@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sign In — NEXORA Corporate Portal{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <h1>Employee Sign In</h1>
+        <p class="muted">Authenticate with your corporate NEXORA account credentials.</p>
+
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login" class="form-stack">
+            <div class="form-group">
+                <label for="username">Corporate Username</label>
+                <input type="text" id="username" name="username" value="{{ username }}" placeholder="e.g. amine.benali" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
