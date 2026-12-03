@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Document Center - NEXORA Corporate Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Internal Document Center</h1>
+        <p class="muted" style="margin: 0;">Upload and preview internal memos, reports, and supporting files.</p>
+    </div>
+    <span class="pill pill-neutral tabular">{{ documents|length }} files</span>
+</div>
+
+{% if message %}
+<div class="alert alert-success">{{ message }}</div>
+{% endif %}
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<section class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h2>Upload Document</h2>
+        </div>
+        <p class="muted" style="margin-top: 0; font-size: 0.9rem;">Select a file to store in the internal document repository.</p>
+        <form method="post" action="/documents" enctype="multipart/form-data" class="form-stack">
+            <div class="form-group">
+                <label for="file">Document File</label>
+                <input type="file" id="file" name="file" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Upload File</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Repository Files</h2>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Size</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                    <tr>
+                        <td class="mono">{{ doc.filename }}</td>
+                        <td class="tabular muted">{{ doc.size }} B</td>
+                        <td><a href="/documents/view/{{ doc.filename }}" class="btn btn-secondary btn-sm">Open / Preview</a></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="muted center">No documents uploaded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

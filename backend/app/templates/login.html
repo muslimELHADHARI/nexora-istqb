@@ -1,10 +1,23 @@
 {% extends "base.html" %}
-{% block title %}Sign In — NEXORA Corporate Portal{% endblock %}
+{% block title %}Sign In - NEXORA Corporate Portal{% endblock %}
 {% block content %}
-<div class="auth-wrapper">
-    <div class="card auth-card">
-        <h1>Employee Sign In</h1>
-        <p class="muted">Authenticate with your corporate NEXORA account credentials.</p>
+<div class="auth-split">
+    <aside class="auth-aside">
+        <div>
+            <span class="pill pill-dark">NEXORA Identity</span>
+            <h2 style="margin: 18px 0 10px; font-size: 1.55rem; line-height: 1.25;">Welcome back to the Corporate Portal</h2>
+            <p style="font-size: 0.92rem;">
+                Access your employee workspace, internal directory, document center, and department operations.
+            </p>
+        </div>
+        <div style="font-size: 0.8rem; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px;">
+            Pre-Production Assessment Build v1 &middot; Tunis HQ
+        </div>
+    </aside>
+
+    <div class="auth-form-pane">
+        <h1 style="margin: 0 0 6px; font-size: 1.4rem;">Employee Sign In</h1>
+        <p class="muted" style="margin: 0 0 20px; font-size: 0.9rem;">Enter your corporate NEXORA credentials.</p>
 
         {% if error %}
         <div class="alert alert-error">{{ error }}</div>

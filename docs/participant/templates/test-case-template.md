@@ -11,6 +11,9 @@
 | TC-05 | SR-05 | Verify profile bio escapes HTML/script content | Logged in as `amine.benali` | | HTML-escaped rendering, no script execution | | | |
 | TC-06 | SR-06 | Verify brute-force / repeated login failure protection | Unauthenticated | | Rate limit / lockout / `429` after threshold | | | |
 | TC-07 | SR-07 | Verify logout invalidates server-side session | Logged in as `amine.benali` | | Replayed cookie rejected with `401` | | | |
+| TC-08 | SR-08 | Verify credentials/sessions are encrypted in transit | Wireshark on loopback | | HTTPS/TLS required; no cleartext credentials | | | |
+| TC-SC01 | SC-01 | Verify chained SQLi info disclosure + targeted login | Logged in as `amine.benali` -> Unauth | | SQLi blocked & login rate-limited | | | |
+| TC-09 | SR-09 | Verify document upload rejects/blocks code execution | Logged in as `amine.benali` | | Executable scripts rejected / not executed | | | |
 
 ## Automated vs. Manual Comparison Summary
 - **Detected by OWASP ZAP:**  

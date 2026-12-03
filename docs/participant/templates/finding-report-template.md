@@ -41,7 +41,7 @@ Complete one section per confirmed finding (submit your **3 most important findi
 - **Justification:** 
 
 ### Business Impact
-*(Explain why this matters to NEXORA Technologies—confidentiality, integrity, compliance, operational trust.)*
+*(Explain why this matters to NEXORA Technologies-confidentiality, integrity, compliance, operational trust.)*
 
 ### Remediation Recommendation
 *(Provide concrete, actionable technical remediation.)*

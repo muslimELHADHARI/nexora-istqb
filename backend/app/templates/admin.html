@@ -1,72 +1,80 @@
 {% extends "base.html" %}
-{% block title %}Administrator Console — NEXORA Corporate Portal{% endblock %}
+{% block title %}Administrator Console - NEXORA Corporate Portal{% endblock %}
 {% block content %}
 <div class="page-header">
     <div>
         <h1>Administrator Console</h1>
-        <p class="muted">System statistics, user role administration, and recent audit activity.</p>
+        <p class="muted" style="margin: 0;">System statistics, user role administration, and recent audit activity.</p>
     </div>
-    <span class="badge badge-admin">ADMIN</span>
+    <span class="badge badge-admin">Admin</span>
 </div>
 
 <div id="adminAlert"></div>
 
 <section class="grid-3" id="adminStats">
     <div class="card stat-card">
-        <div class="stat-label">Total Employees</div>
-        <div class="stat-value" id="statEmployees">—</div>
+        <div class="stat-top"><span>Total Employees</span></div>
+        <div class="stat-value" id="statEmployees">-</div>
         <div class="stat-sub">Active directory records</div>
     </div>
     <div class="card stat-card">
-        <div class="stat-label">Monthly Payroll</div>
-        <div class="stat-value" id="statPayroll">—</div>
+        <div class="stat-top"><span>Monthly Payroll</span></div>
+        <div class="stat-value" id="statPayroll">-</div>
         <div class="stat-sub">Total TND commitment</div>
     </div>
     <div class="card stat-card">
-        <div class="stat-label">Role Distribution</div>
-        <div class="stat-value" id="statRoles">—</div>
+        <div class="stat-top"><span>Role Distribution</span></div>
+        <div class="stat-value" id="statRoles">-</div>
         <div class="stat-sub">Employee / Manager / Admin</div>
     </div>
 </section>
 
 <section class="card">
-    <h2>User &amp; Role Management</h2>
-    <table class="data-table" id="adminUsersTable">
-        <thead>
-            <tr>
-                <th>User ID</th>
-                <th>Emp ID</th>
-                <th>Username</th>
-                <th>Name</th>
-                <th>Department</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td colspan="8" class="muted center">Loading users...</td></tr>
-        </tbody>
-    </table>
+    <div class="card-header">
+        <h2>User &amp; Role Management</h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table" id="adminUsersTable">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Emp ID</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="8" class="muted center">Loading users...</td></tr>
+            </tbody>
+        </table>
+    </div>
 </section>
 
 <section class="card">
-    <h2>Recent Audit Events</h2>
-    <table class="data-table" id="adminAuditTable">
-        <thead>
-            <tr>
-                <th>Event ID</th>
-                <th>Username</th>
-                <th>Type</th>
-                <th>Resource</th>
-                <th>Details</th>
-                <th>Timestamp</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td colspan="6" class="muted center">Loading audit events...</td></tr>
-        </tbody>
-    </table>
+    <div class="card-header">
+        <h2>Recent Audit Events</h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table" id="adminAuditTable">
+            <thead>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Username</th>
+                    <th>Type</th>
+                    <th>Resource</th>
+                    <th>Details</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="6" class="muted center">Loading audit events...</td></tr>
+            </tbody>
+        </table>
+    </div>
 </section>
 {% endblock %}
 {% block scripts %}

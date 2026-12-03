@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ result.filename }} - Document Preview{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="mono">{{ result.filename }}</h1>
+        <p class="muted" style="margin: 0;">Processing mode: <span class="pill pill-neutral">{{ result.mode }}</span></p>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        {% if result.raw_url %}
+            <a href="{{ result.raw_url }}" class="btn btn-secondary btn-sm" download="{{ result.filename }}">Download</a>
+        {% endif %}
+        <a href="/documents" class="btn btn-secondary btn-sm">Back to Document Center</a>
+    </div>
+</div>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Document Output</h2>
+    </div>
+    {% if result.mode == 'image-preview' %}
+        <div style="text-align: center;">
+            <img src="{{ result.raw_url }}" alt="{{ result.filename }}" style="max-width: 100%; max-height: 620px; border-radius: 10px; border: 1px solid var(--border);">
+        </div>
+    {% elif result.mode == 'pdf-preview' %}
+        <iframe src="{{ result.raw_url }}" style="width: 100%; height: 640px; border: 1px solid var(--border); border-radius: 10px;"></iframe>
+    {% elif result.mode == 'binary-download' %}
+        <div class="notice-box" style="margin-bottom: 0;">
+            <p style="margin: 0 0 12px;">{{ result.output }}</p>
+            <a href="{{ result.raw_url }}" class="btn btn-primary btn-sm" download="{{ result.filename }}">Download {{ result.filename }}</a>
+        </div>
+    {% else %}
+        <pre class="notice-box mono" style="white-space: pre-wrap; overflow-x: auto; margin-bottom: 0;">{{ result.output }}</pre>
+    {% endif %}
+</section>
+{% endblock %}

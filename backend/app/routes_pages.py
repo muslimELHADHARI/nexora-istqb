@@ -1,5 +1,6 @@
+import os
 import psycopg2
-from flask import Blueprint, g, make_response, redirect, render_template, request, url_for
+from flask import Blueprint, g, make_response, redirect, render_template, request, send_file, url_for
 
 from app.auth import (
     authenticate_user,
@@ -11,6 +12,12 @@ from app.auth import (
     set_session_cookie,
 )
 from app.db import get_db_cursor
+from app.documents import (
+    list_uploaded_documents,
+    process_uploaded_document,
+    resolve_safe_path,
+    save_uploaded_document,
+)
 
 pages_bp = Blueprint("pages", __name__)
 
@@ -184,3 +191,45 @@ def manager_page():
 def admin_page():
     """Administrator dashboard (HTML route protected by server-side role check; underlying API lacks check for SR-02)."""
     return render_template("admin.html")
+
+
+@pages_bp.route("/documents", methods=["GET", "POST"])
+@page_login_required
+def documents_page():
+    """Internal document center (intentionally lacks file-type validation for SR-09)."""
+    message = None
+    error = None
+    if request.method == "POST":
+        uploaded = request.files.get("file")
+        if not uploaded or not uploaded.filename:
+            error = "Please select a file to upload."
+        else:
+            saved_name = save_uploaded_document(uploaded)
+            if not saved_name:
+                error = "Invalid filename."
+            else:
+                u = g.current_user
+                record_audit_event(u["user_id"], u["username"], "DOC_UPLOAD", "/documents", f"Uploaded {saved_name}")
+                message = f"Uploaded '{saved_name}' successfully."
+
+    return render_template("documents.html", documents=list_uploaded_documents(), message=message, error=error)
+
+
+@pages_bp.route("/documents/view/<path:filename>", methods=["GET"])
+@page_login_required
+def document_view_page(filename):
+    """View or execute an uploaded document (intentionally executes .py/.sh for SR-09)."""
+    result = process_uploaded_document(filename)
+    if not result:
+        return render_template("error.html", code=404, title="Document Not Found", message="The requested document does not exist."), 404
+    return render_template("document_view.html", result=result)
+
+
+@pages_bp.route("/documents/raw/<path:filename>", methods=["GET"])
+@page_login_required
+def document_raw_file(filename):
+    """Serve raw uploaded binary/image/PDF files with proper MIME type."""
+    clean_name, target = resolve_safe_path(filename)
+    if not clean_name or not os.path.isfile(target):
+        return render_template("error.html", code=404, title="Document Not Found", message="The requested document does not exist."), 404
+    return send_file(target)

@@ -12,3 +12,4 @@ class Config:
     DB_PASSWORD = os.environ.get("DB_PASSWORD", "nexora_app_runtime_pass_2026")
     SESSION_COOKIE_NAME = "nexora_session"
     SESSION_TTL_HOURS = 8
+    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", "/app/uploads")

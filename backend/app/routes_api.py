@@ -10,6 +10,11 @@ from app.auth import (
     set_session_cookie,
 )
 from app.db import get_db_cursor
+from app.documents import (
+    list_uploaded_documents,
+    process_uploaded_document,
+    save_uploaded_document,
+)
 
 api_bp = Blueprint("api", __name__)
 
@@ -54,6 +59,7 @@ def company_info():
     return jsonify(
         {
             "company": "NEXORA Technologies",
+            "ceo": "Dr. Hela Lajmi",
             "industry": "Enterprise Technology and Digital Solutions",
             "headquarters": "Tunis, Tunisia",
             "portal": "NEXORA Corporate Portal",
@@ -395,3 +401,33 @@ def admin_update_user(user_id):
         f"Updated target user_id={user_id}: {updates}",
     )
     return jsonify({"message": "User updated", "user": dict(updated)}), 200
+
+
+@api_bp.route("/documents", methods=["GET", "POST"])
+@api_login_required
+def api_documents():
+    """List or upload internal documents (intentionally lacks file-type validation for SR-09)."""
+    if request.method == "GET":
+        return jsonify({"documents": list_uploaded_documents()}), 200
+
+    uploaded = request.files.get("file")
+    if not uploaded or not uploaded.filename:
+        return jsonify({"error": "Multipart file field 'file' is required"}), 400
+
+    saved_name = save_uploaded_document(uploaded)
+    if not saved_name:
+        return jsonify({"error": "Invalid filename"}), 400
+
+    u = g.current_user
+    record_audit_event(u["user_id"], u["username"], "DOC_UPLOAD", "/api/documents", f"Uploaded {saved_name}")
+    return jsonify({"message": "Document uploaded", "filename": saved_name}), 201
+
+
+@api_bp.route("/documents/<path:filename>", methods=["GET"])
+@api_login_required
+def api_document_view(filename):
+    """View or execute an uploaded document (intentionally executes .py/.sh for SR-09)."""
+    result = process_uploaded_document(filename)
+    if not result:
+        return jsonify({"error": "Document not found"}), 404
+    return jsonify(result), 200

@@ -12,3 +12,9 @@ dist/
 build/
 .DS_Store
 Thumbs.db
+
+# Exclude private instructor materials and internal specs from participant repo
+instructor-private/
+prd.md
+scripts/smoke_test.py
+docker-compose.participant.yml

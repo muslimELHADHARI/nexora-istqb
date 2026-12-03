@@ -1,33 +1,37 @@
 {% extends "base.html" %}
-{% block title %}{{ emp.first_name }} {{ emp.last_name }} — NEXORA Corporate Portal{% endblock %}
+{% block title %}{{ emp.first_name }} {{ emp.last_name }} - NEXORA Corporate Portal{% endblock %}
 {% block content %}
 <div class="page-header">
     <div>
         <h1>{{ emp.first_name }} {{ emp.last_name }}</h1>
-        <p class="muted">EMP-{{ emp.employee_id }} &middot; {{ emp.position }} &middot; {{ emp.department }}</p>
+        <p class="muted" style="margin: 0;"><span class="mono">EMP-{{ emp.employee_id }}</span> &middot; {{ emp.position }} &middot; {{ emp.department }}</p>
     </div>
-    <a href="/directory" class="btn btn-secondary btn-sm">&larr; Back to Directory</a>
+    <a href="/directory" class="btn btn-secondary btn-sm">Back to Directory</a>
 </div>
 
 <section class="grid-2">
     <div class="card">
-        <h2>Public Directory Information</h2>
+        <div class="card-header">
+            <h2>Public Directory Profile</h2>
+            <span class="badge badge-{{ emp.role }}">{{ emp.role }}</span>
+        </div>
         <dl class="kv-list">
-            <dt>Employee ID</dt><dd>EMP-{{ emp.employee_id }}</dd>
-            <dt>Corporate Email</dt><dd>{{ emp.corporate_email }}</dd>
+            <dt>Employee ID</dt><dd class="mono">EMP-{{ emp.employee_id }}</dd>
+            <dt>Corporate Email</dt><dd class="mono">{{ emp.corporate_email }}</dd>
             <dt>Department</dt><dd>{{ emp.department }}</dd>
             <dt>Position</dt><dd>{{ emp.position }}</dd>
-            <dt>Role</dt><dd>{{ emp.role }}</dd>
             <dt>Bio / Work Note</dt><dd>{{ emp.bio | safe }}</dd>
         </dl>
     </div>
 
     <div class="card">
-        <h2>Confidential HR Information</h2>
+        <div class="card-header">
+            <h2>Confidential HR Record</h2>
+        </div>
         {% if can_view_confidential %}
             <dl class="kv-list">
-                <dt>Personal Phone</dt><dd>{{ emp.personal_phone }}</dd>
-                <dt>Monthly Salary</dt><dd>{{ "%.2f"|format(emp.salary) }} TND</dd>
+                <dt>Personal Phone</dt><dd class="tabular">{{ emp.personal_phone }}</dd>
+                <dt>Monthly Salary</dt><dd class="tabular"><strong>{{ "%.2f"|format(emp.salary) }} TND</strong></dd>
                 <dt>HR Notes</dt><dd>{{ emp.hr_notes }}</dd>
             </dl>
         {% else %}

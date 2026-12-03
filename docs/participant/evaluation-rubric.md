@@ -1,6 +1,6 @@
 # Workshop Evaluation Rubric
 
-Team submissions are evaluated on systematic ISTQB-oriented security testing quality—not merely the raw count of vulnerabilities reported.
+Team submissions are evaluated on systematic ISTQB-oriented security testing quality-not merely the raw count of vulnerabilities reported.
 
 | Category | Weight | Evaluation Focus |
 |---|---:|---|

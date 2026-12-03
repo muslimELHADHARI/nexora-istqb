@@ -1,58 +1,101 @@
 {% extends "base.html" %}
-{% block title %}NEXORA Technologies — Corporate Portal{% endblock %}
+{% block title %}NEXORA Technologies - Corporate Portal{% endblock %}
 {% block content %}
-<section class="hero card">
-    <div class="hero-badge">Pre-Production Release v1</div>
-    <h1>NEXORA Corporate Portal</h1>
-    <p class="lead">
-        Centralized enterprise platform for employee profiles, internal directory lookup,
-        department coordination, and HR/IT administration at NEXORA Technologies (Tunis, Tunisia).
-    </p>
-    <div class="hero-actions">
-        {% if current_user %}
-            <a href="/dashboard" class="btn btn-primary">Go to My Dashboard</a>
-            <a href="/directory" class="btn btn-secondary">Browse Employee Directory</a>
-        {% else %}
-            <a href="/login" class="btn btn-primary">Sign In to Corporate Portal</a>
-        {% endif %}
+<section class="bento-hero-grid">
+    <div class="hero-banner reveal">
+        <div class="hero-aurora"></div>
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-inner">
+            <span class="pill pill-dark"><span class="live-dot"></span> Pre-Production Release v1 &middot; Tunis HQ</span>
+            <h1>Enterprise Operations, <span>Engineered.</span></h1>
+            <p>
+                Centralized portal for NEXORA Technologies employee profiles, directory lookup,
+                document sharing, department coordination, and IT/HR administration.
+            </p>
+        </div>
+        <div class="card-actions" style="position: relative; z-index: 1; margin-top: 0;">
+            {% if current_user %}
+                <a href="/dashboard" class="btn btn-accent">Open My Workspace</a>
+                <a href="/directory" class="btn btn-dark-ghost">Browse Directory</a>
+            {% else %}
+                <a href="/login" class="btn btn-accent">Sign In to Portal</a>
+                <a href="/api/company" class="btn btn-dark-ghost">Company API</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="ceo-bento reveal reveal-d1">
+        <div>
+            <div class="ceo-top">
+                <img src="/static/images/picture.jpg" alt="Dr. Hela Lajmi" class="ceo-avatar">
+                <div>
+                    <span class="pill pill-light">Founder &amp; CEO</span>
+                    <h2 style="margin: 6px 0 0; font-size: 1.2rem;">Dr. Hela Lajmi</h2>
+                </div>
+            </div>
+            <div class="ceo-tags">
+                <span class="pill pill-neutral">Ph.D. ENIS</span>
+                <span class="pill pill-neutral">ISTQB Agile Tester</span>
+                <span class="pill pill-neutral">ISIMG</span>
+                <span class="pill pill-neutral">REGIM-Lab</span>
+                <span class="pill pill-neutral">IEEE R8</span>
+            </div>
+        </div>
+        <blockquote class="ceo-quote">
+            "No production sign-off without full requirement traceability, automated plus manual testing, and zero unvalidated defects. Even V2V/V2I smart cars don't ship without passing QA."
+        </blockquote>
     </div>
 </section>
 
 <section class="grid-3">
-    <div class="card stat-card">
-        <div class="stat-label">Active Workforce</div>
-        <div class="stat-value">{{ emp_count }}</div>
-        <div class="stat-sub">Verified employee records</div>
+    <div class="card stat-card reveal reveal-d1">
+        <div class="stat-top"><span>Active Workforce</span><span class="mono">STAFF</span></div>
+        <div class="stat-value" data-countup="{{ emp_count }}">{{ emp_count }}</div>
+        <div class="stat-sub">Verified corporate employee records</div>
     </div>
-    <div class="card stat-card">
-        <div class="stat-label">Headquarters</div>
+    <div class="card stat-card reveal reveal-d2">
+        <div class="stat-top"><span>Headquarters</span><span class="mono">TN-TUN</span></div>
         <div class="stat-value">Tunis</div>
         <div class="stat-sub">Enterprise Technology &amp; Digital Solutions</div>
     </div>
-    <div class="card stat-card">
-        <div class="stat-label">Departments</div>
-        <div class="stat-value">{{ departments|length }}</div>
-        <div class="stat-sub">Cross-functional business units</div>
+    <div class="card stat-card reveal reveal-d3">
+        <div class="stat-top"><span>Business Units</span><span class="mono">UNITS</span></div>
+        <div class="stat-value" data-countup="{{ departments|length }}">{{ departments|length }}</div>
+        <div class="stat-sub">Cross-functional departments</div>
     </div>
 </section>
 
-<section class="card">
-    <h2>Organizational Units</h2>
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>Department</th>
-                <th>Headcount</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for dept in departments %}
-            <tr>
-                <td>{{ dept.department }}</td>
-                <td>{{ dept.cnt }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<section class="card reveal reveal-d4">
+    <div class="card-header">
+        <h2>Organizational Units</h2>
+        <span class="pill pill-neutral">Live Distribution</span>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Headcount</th>
+                    <th>Distribution</th>
+                    <th>Share</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept in departments %}
+                {% set pct = (dept.cnt / emp_count) * 100 %}
+                <tr>
+                    <td><strong>{{ dept.department }}</strong></td>
+                    <td class="tabular mono">{{ dept.cnt }}</td>
+                    <td>
+                        <div class="dept-bar-track">
+                            <div class="dept-bar-fill" style="width: {{ '%.1f'|format(pct) }}%;"></div>
+                        </div>
+                    </td>
+                    <td class="tabular muted mono">{{ "%.0f"|format(pct) }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 {% endblock %}

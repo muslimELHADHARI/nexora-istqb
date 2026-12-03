@@ -1,38 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Team Roster — NEXORA Corporate Portal{% endblock %}
+{% block title %}Team Roster - NEXORA Corporate Portal{% endblock %}
 {% block content %}
 <div class="page-header">
     <div>
         <h1>Department Team Roster</h1>
-        <p class="muted">Management view for {{ current_user.department if current_user.role == 'manager' else 'all departments' }}.</p>
+        <p class="muted" style="margin: 0;">Management view for {{ current_user.department if current_user.role == 'manager' else 'all departments' }}.</p>
     </div>
-    <span class="badge badge-{{ current_user.role }}">{{ current_user.role|upper }}</span>
+    <span class="badge badge-{{ current_user.role }}">{{ current_user.role }}</span>
 </div>
 
 <section class="card">
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Department</th>
-                <th>Position</th>
-                <th>Corporate Email</th>
-                <th>Contact Phone</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for member in team %}
-            <tr>
-                <td>EMP-{{ member.employee_id }}</td>
-                <td><a href="/employees/{{ member.employee_id }}">{{ member.first_name }} {{ member.last_name }}</a></td>
-                <td>{{ member.department }}</td>
-                <td>{{ member.position }}</td>
-                <td>{{ member.corporate_email }}</td>
-                <td>{{ member.personal_phone }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th>Corporate Email</th>
+                    <th>Contact Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in team %}
+                <tr>
+                    <td class="mono">EMP-{{ member.employee_id }}</td>
+                    <td><a href="/employees/{{ member.employee_id }}"><strong>{{ member.first_name }} {{ member.last_name }}</strong></a></td>
+                    <td><span class="pill pill-neutral">{{ member.department }}</span></td>
+                    <td>{{ member.position }}</td>
+                    <td class="mono">{{ member.corporate_email }}</td>
+                    <td class="tabular">{{ member.personal_phone }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 {% endblock %}

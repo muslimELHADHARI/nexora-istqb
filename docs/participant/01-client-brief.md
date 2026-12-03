@@ -1,4 +1,4 @@
-# NEXORA Technologies — Client Engagement Brief
+# NEXORA Technologies - Client Engagement Brief
 
 **Client:** NEXORA Technologies (Tunis, Tunisia)  
 **Application:** NEXORA Corporate Portal (`v1` Pre-Production Release)  
@@ -9,9 +9,9 @@
 
 ## 1. Company Background
 
-NEXORA Technologies is an enterprise technology and digital solutions company headquartered in Tunis, Tunisia, employing 15 staff across Engineering, Operations, Finance, Human Resources, Security & IT, and Sales & Marketing.
+NEXORA Technologies is an enterprise technology and digital solutions company headquartered in Tunis, Tunisia, founded and led by **CEO Dr. Hela Lajmi** (Ph.D. in Computer Engineering, ENIS; ISTQB-certified Agile Tester; Associate Professor of Software Testing at ISIMG; REGIM-Lab researcher; and IEEE Region 8 leader). The company employs 16 staff across Executive Leadership, Engineering, Operations, Finance, Human Resources, Security & IT, and Sales & Marketing.
 
-Management has recently deployed an internal web platform—the **NEXORA Corporate Portal**—to centralize employee profiles, an internal employee directory, department coordination, and administrative user management. Before approving the platform for production use, management has contracted your team as external security testers to evaluate whether the application satisfies its defined security requirements.
+Management has recently deployed an internal web platform-the **NEXORA Corporate Portal**-to centralize employee profiles, an internal employee directory, department coordination, and administrative user management. Before approving the platform for production use, management has contracted your team as external security testers to evaluate whether the application satisfies its defined security requirements.
 
 ---
 
@@ -28,6 +28,7 @@ The portal consists of:
 - **Employee Dashboard (`/dashboard`):** Authenticated landing page displaying the user's account summary and navigation.
 - **Employee Directory (`/directory`, `/employees/<id>`, `/api/employees`, `/api/employees/<id>`):** Internal directory listing, search, and profile viewing.
 - **Profile Management (`/profile`, `/api/profile`):** Viewing and updating permitted personal profile fields.
+- **Internal Document Center (`/documents`, `/api/documents`):** Uploading and previewing internal memos and supporting files.
 - **Team Overview (`/manager`):** Department roster accessible to Managers and Administrators.
 - **Administrator Console (`/admin`, `/api/admin`, `/api/admin/users`):** Administrative statistics, user listing, role/status management, and audit event review.
 
@@ -45,6 +46,7 @@ The portal consists of:
 | A-06 | Administrator functionality | Protect privileged administrative operations |
 | A-07 | Authentication and session data | Protect authenticated access and session integrity |
 | A-08 | Application database | Preserve confidentiality and integrity of all stored records |
+| A-09 | Application server & uploaded documents | Protect server runtime integrity and document storage |
 
 ---
 

@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify, render_template, request
 from app.config import Config
 from app.db import init_db_pool
@@ -7,6 +8,16 @@ from app.routes_pages import pages_bp
 from app.routes_api import api_bp
 
 
+def _ensure_upload_dir(app):
+    """Create disposable container-local upload directory with a sample document."""
+    upload_dir = app.config.get("UPLOAD_FOLDER", "/app/uploads")
+    os.makedirs(upload_dir, exist_ok=True)
+    sample_path = os.path.join(upload_dir, "welcome_note.txt")
+    if not os.path.exists(sample_path):
+        with open(sample_path, "w", encoding="utf-8") as fh:
+            fh.write("NEXORA Technologies Internal Document Center\nUse this portal to share internal memos and reports.\n")
+
+
 def create_app():
     """Application factory for NEXORA Corporate Portal."""
     app = Flask(__name__)
@@ -14,6 +25,7 @@ def create_app():
 
     init_db_pool()
     ensure_seeded()
+    _ensure_upload_dir(app)
 
     @app.before_request
     def _attach_user():

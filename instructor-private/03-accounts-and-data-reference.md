@@ -5,6 +5,7 @@
 
 | Emp ID | Name | Username | Password | Role | Department | Position | Salary (TND) |
 |---|---|---|---|---|---|---|---:|
+| 1000 | Dr. Hela Lajmi | `hela.lajmi` | `NexoraCEO#ISTQB2026` | `admin` | Executive Leadership | Founder & CEO | 12500.00 |
 | 1001 | Amine Benali | `amine.benali` | `NexoraEmp1!2026` | `employee` | Engineering | Software Engineer | 3600.00 |
 | 1002 | Sarah Trabelsi | `sarah.trabelsi` | `NexoraEmp2!2026` | `employee` | Engineering | QA Analyst | 3450.00 |
 | 1003 | Karim Mansouri | `karim.mansouri` | `NexoraMgr1!2026` | `manager` | Engineering | Engineering Manager | 6400.00 |
@@ -18,5 +19,5 @@
 | 1011 | Rim Ayari | `rim.ayari` | `NexoraEmp!3311` | `employee` | Sales & Marketing | Account Executive | 4200.00 |
 | 1012 | Bilel Souissi | `bilel.souissi` | `NexoraEmp!3312` | `employee` | Engineering | DevOps Engineer | 4900.00 |
 | 1013 | Meriem Hammami | `meriem.hammami` | `NexoraEmp!3313` | `employee` | Operations | Project Coordinator | 3500.00 |
-| 1014 | Rami Tounsi | `rami.tounsi` | `NexoraEmp!3314` | `employee` | Sales & Marketing | Digital Marketing Specialist | 3300.00 |
+| 1014 | Rami Tounsi | `rami.tounsi` | `rami2026` *(SC-01 weak test password)* | `employee` | Sales & Marketing | Digital Marketing Specialist | 3300.00 |
 | 1015 | Leila Mejri | `leila.mejri` | `NexoraEmp!3315` | `employee` | Engineering | Data Engineer | 4750.00 |

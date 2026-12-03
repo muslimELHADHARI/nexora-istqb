@@ -1,4 +1,4 @@
-# NEXORA — Enterprise Security Testing Lab
+# NEXORA - Enterprise Security Testing Lab
 
 A custom-built, Dockerized enterprise web application and ISTQB-oriented Security Testing workshop environment.
 
@@ -9,14 +9,14 @@ A custom-built, Dockerized enterprise web application and ISTQB-oriented Securit
 
 ## Repository Layout
 
-- `backend/` — Python Flask + Gunicorn application (`nexora-api:v1`)
-- `infra/nginx/` — Nginx reverse proxy (`nexora-web:v1`, only published entry point at `127.0.0.1:8080`)
-- `infra/postgres/init/` — PostgreSQL schema & least-privilege `nexora_app` role initialization (`postgres:16-alpine`)
-- `docker-compose.yml` — Local build & run orchestration
-- `docker-compose.participant.yml` — Participant orchestration using pre-built `v1` images
-- `scripts/` — Verification, reset, release build, and automated smoke test scripts
-- `docs/participant/` — Public participant materials (Client Brief, Security Requirements, Rules of Engagement, Deployment & ZAP Guides, Templates, Rubric, Hints)
-- `instructor-private/` — **Private organizer materials** (Vulnerability Answer Key, Test Specification, Complete Accounts Reference, Delivery Guide). Exclude this directory and `backend/` source when publishing the public participant repository.
+- `backend/` - Python Flask + Gunicorn application (`nexora-api:v1`)
+- `infra/nginx/` - Nginx reverse proxy (`nexora-web:v1`, only published entry point at `127.0.0.1:8080`)
+- `infra/postgres/init/` - PostgreSQL schema & least-privilege `nexora_app` role initialization (`postgres:16-alpine`)
+- `docker-compose.yml` - Local build & run orchestration
+- `docker-compose.participant.yml` - Participant orchestration using pre-built `v1` images
+- `scripts/` - Verification, reset, release build, and automated smoke test scripts
+- `docs/participant/` - Public participant materials (Client Brief, Security Requirements, Rules of Engagement, Deployment & ZAP Guides, Templates, Rubric, Hints)
+- `instructor-private/` - **Private organizer materials** (Vulnerability Answer Key, Test Specification, Complete Accounts Reference, Delivery Guide). Exclude this directory and `backend/` source when publishing the public participant repository.
 
 ---
 

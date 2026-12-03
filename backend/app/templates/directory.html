@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Employee Directory — NEXORA Corporate Portal{% endblock %}
+{% block title %}Employee Directory - NEXORA Corporate Portal{% endblock %}
 {% block content %}
 <div class="page-header">
     <div>
         <h1>Employee Directory</h1>
-        <p class="muted">Internal corporate directory for NEXORA Technologies.</p>
+        <p class="muted" style="margin: 0;">Search and inspect NEXORA Technologies personnel records.</p>
     </div>
+    <span class="pill pill-neutral tabular">{{ employees|length }} shown</span>
 </div>
 
 <section class="card">
-    <form method="get" action="/directory" class="search-bar" id="directorySearchForm">
+    <form method="get" action="/directory" class="search-toolbar" id="directorySearchForm">
         <input type="text" name="q" id="directorySearchInput" value="{{ q }}" placeholder="Search by name, department, or position...">
         <button type="submit" class="btn btn-primary">Search</button>
         {% if q %}
@@ -17,39 +18,52 @@
         {% endif %}
     </form>
 
+    <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-dept-filter="all">All Departments</button>
+        <button type="button" class="filter-pill" data-dept-filter="Executive Leadership">Executive</button>
+        <button type="button" class="filter-pill" data-dept-filter="Engineering">Engineering</button>
+        <button type="button" class="filter-pill" data-dept-filter="Operations">Operations</button>
+        <button type="button" class="filter-pill" data-dept-filter="Finance">Finance</button>
+        <button type="button" class="filter-pill" data-dept-filter="Human Resources">HR</button>
+        <button type="button" class="filter-pill" data-dept-filter="Security & IT">Security &amp; IT</button>
+        <button type="button" class="filter-pill" data-dept-filter="Sales & Marketing">Sales &amp; Marketing</button>
+    </div>
+
     {% if db_error %}
     <div class="alert alert-error">
         <strong>Query Error:</strong> {{ db_error }}
     </div>
     {% endif %}
 
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Corporate Email</th>
-                <th>Department</th>
-                <th>Position</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for emp in employees %}
-            <tr>
-                <td>EMP-{{ emp.employee_id }}</td>
-                <td>{{ emp.first_name }} {{ emp.last_name }}</td>
-                <td>{{ emp.corporate_email }}</td>
-                <td>{{ emp.department }}</td>
-                <td>{{ emp.position }}</td>
-                <td><a href="/employees/{{ emp.employee_id }}" class="btn btn-secondary btn-sm">View Profile</a></td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="6" class="muted center">No matching employee records found.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee</th>
+                    <th>Corporate Email</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr data-dept-row="{{ emp.department }}">
+                    <td class="mono">EMP-{{ emp.employee_id }}</td>
+                    <td><strong>{{ emp.first_name }} {{ emp.last_name }}</strong></td>
+                    <td class="mono">{{ emp.corporate_email }}</td>
+                    <td><span class="pill pill-neutral">{{ emp.department }}</span></td>
+                    <td>{{ emp.position }}</td>
+                    <td><a href="/employees/{{ emp.employee_id }}" class="btn btn-secondary btn-sm">View Profile</a></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="muted center">No matching employee records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 {% endblock %}

@@ -3,6 +3,21 @@ from app.db import get_db_cursor
 
 SYNTHETIC_EMPLOYEES = [
     {
+        "employee_id": 1000,
+        "first_name": "Hela",
+        "last_name": "Lajmi",
+        "corporate_email": "hela.lajmi@nexora.tn",
+        "department": "Executive Leadership",
+        "position": "Founder & Chief Executive Officer (CEO)",
+        "personal_phone": "+216 98 001 985",
+        "salary": 12500.00,
+        "hr_notes": "CEO Executive Note: Refuses to sign off on production deployment until 100% of ISTQB test cases pass. Former REGIM-Lab Quality & Communication Co-Manager; IEEE Region 8 veteran.",
+        "bio": "Founder & CEO of NEXORA Technologies. Ph.D. in Computer Engineering (ENIS), ISTQB-certified Agile Tester, and Associate Professor of Software Testing (ISIMG). Researching intelligent systems, automated testing, and V2V/V2I communications.",
+        "username": "hela.lajmi",
+        "password": "NexoraCEO#ISTQB2026",
+        "role": "admin",
+    },
+    {
         "employee_id": 1001,
         "first_name": "Amine",
         "last_name": "Benali",
@@ -209,7 +224,7 @@ SYNTHETIC_EMPLOYEES = [
         "hr_notes": "Completed probation period successfully on 2026-03-01.",
         "bio": "B2B digital campaigns, brand presence, and product marketing.",
         "username": "rami.tounsi",
-        "password": "NexoraEmp!3314",
+        "password": "rami2026",
         "role": "employee",
     },
     {

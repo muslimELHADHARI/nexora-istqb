@@ -11,3 +11,13 @@ These security requirements define the **expected security behavior** of the NEX
 | **SR-05** | User-generated content must be handled and rendered safely. | User-supplied text stored in profiles or submitted in forms must be encoded or sanitized so that browser-executable scripts are never rendered or executed. |
 | **SR-06** | Repeated failed authentication attempts must trigger appropriate protection. | Authentication endpoints (`/login`, `/api/login`) must enforce rate limiting, progressive delays, or temporary account lockout after repeated unsuccessful login attempts. |
 | **SR-07** | Logout must invalidate the active authenticated session. | Logging out via `/logout` or `/api/logout` must revoke the server-side session token so that replaying a previously captured session cookie fails with `401 Unauthorized` / redirect to login. |
+| **SR-08** | Sensitive information must be protected in transit using transport encryption. | Login credentials, session cookies, and confidential employee data must not be transmitted over unencrypted HTTP where network traffic can be observed (verify with Wireshark / DevTools). |
+| **SR-09** | Document upload functionality must validate file types and prevent server-side execution of uploaded content. | The Document Center (`/documents`, `/api/documents`) must restrict uploads to safe document types and must never execute uploaded files on the application server. |
+
+---
+
+## Chained Risk Scenario
+
+| Scenario ID | Title | Related Requirements | Expected Verification Focus |
+|---|---|---|---|
+| **SC-01** | SQL Injection + Targeted Password Guessing | `SR-04`, `SR-06` | Evaluate whether identity data disclosed via SQL injection can be combined with a small, bounded password-guessing test against a designated weak laboratory account without triggering authentication protection. |

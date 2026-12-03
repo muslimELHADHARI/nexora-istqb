@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}{{ code }} {{ title }} — NEXORA Corporate Portal{% endblock %}
+{% block title %}{{ code }} {{ title }} - NEXORA Corporate Portal{% endblock %}
 {% block content %}
 <section class="card error-card">
-    <div class="error-code">{{ code }}</div>
-    <h1>{{ title }}</h1>
+    <div class="error-code mono">{{ code }}</div>
+    <h1 style="margin: 0 0 8px;">{{ title }}</h1>
     <p class="muted">{{ message }}</p>
-    <div class="card-actions">
+    <div class="card-actions" style="justify-content: center;">
         <a href="/" class="btn btn-primary">Return Home</a>
         {% if current_user %}
             <a href="/dashboard" class="btn btn-secondary">Go to Dashboard</a>
