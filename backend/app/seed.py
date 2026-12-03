@@ -1,3 +1,4 @@
+
 from werkzeug.security import generate_password_hash
 from app.db import get_db_cursor
 
@@ -246,56 +247,100 @@ SYNTHETIC_EMPLOYEES = [
 
 
 def ensure_seeded():
-    """Idempotently populate the 15 synthetic NEXORA employee records and accounts."""
-    with get_db_cursor(commit=True) as cur:
-        # Serialize startup seeding across Gunicorn workers
-        cur.execute("SELECT pg_advisory_lock(783451)")
-        try:
-            cur.execute("SELECT COUNT(*) AS cnt FROM employees")
-            count = cur.fetchone()["cnt"]
-            if count > 0:
-                return
+    """
+    Idempotently create the 16 synthetic employee records and their user accounts.
 
-            for emp in SYNTHETIC_EMPLOYEES:
-                cur.execute(
-                    """
-                    INSERT INTO employees (
-                        employee_id, first_name, last_name, corporate_email,
-                        department, position, personal_phone, salary, hr_notes, bio
-                    )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                    """,
-                    (
-                        emp["employee_id"],
-                        emp["first_name"],
-                        emp["last_name"],
-                        emp["corporate_email"],
-                        emp["department"],
-                        emp["position"],
-                        emp["personal_phone"],
-                        emp["salary"],
-                        emp["hr_notes"],
-                        emp["bio"],
-                    ),
+    The transaction-level advisory lock serializes concurrent Gunicorn workers.
+    It is released automatically when this transaction commits or rolls back.
+    """
+    with get_db_cursor(commit=True) as cur:
+        # Keep the lock until the transaction finishes. Unlike pg_advisory_lock(),
+        # pg_advisory_xact_lock() cannot be released before the seed transaction commits.
+        cur.execute("SELECT pg_advisory_xact_lock(783451)")
+
+        employees_inserted = 0
+        users_inserted = 0
+
+        for emp in SYNTHETIC_EMPLOYEES:
+            cur.execute(
+                """
+                INSERT INTO employees (
+                    employee_id,
+                    first_name,
+                    last_name,
+                    corporate_email,
+                    department,
+                    position,
+                    personal_phone,
+                    salary,
+                    hr_notes,
+                    bio
                 )
-                cur.execute(
-                    """
-                    INSERT INTO users (employee_id, username, password_hash, role, account_status)
-                    VALUES (%s, %s, %s, %s, 'active')
-                    """,
-                    (
-                        emp["employee_id"],
-                        emp["username"],
-                        generate_password_hash(emp["password"]),
-                        emp["role"],
-                    ),
-                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (employee_id) DO NOTHING
+                RETURNING employee_id
+                """,
+                (
+                    emp["employee_id"],
+                    emp["first_name"],
+                    emp["last_name"],
+                    emp["corporate_email"],
+                    emp["department"],
+                    emp["position"],
+                    emp["personal_phone"],
+                    emp["salary"],
+                    emp["hr_notes"],
+                    emp["bio"],
+                ),
+            )
+            if cur.fetchone() is not None:
+                employees_inserted += 1
 
             cur.execute(
                 """
-                INSERT INTO audit_events (username, event_type, target_resource, details)
-                VALUES ('system', 'SEED_INIT', 'database', 'Initialized 15 synthetic NEXORA employee records')
+                INSERT INTO users (
+                    employee_id,
+                    username,
+                    password_hash,
+                    role,
+                    account_status
+                )
+                VALUES (%s, %s, %s, %s, 'active')
+                ON CONFLICT (employee_id) DO NOTHING
+                RETURNING employee_id
+                """,
+                (
+                    emp["employee_id"],
+                    emp["username"],
+                    generate_password_hash(emp["password"]),
+                    emp["role"],
+                ),
+            )
+            if cur.fetchone() is not None:
+                users_inserted += 1
+
+        # Write the initialization audit event once, and only when this run
+        # actually inserted at least one employee or user account.
+        if employees_inserted or users_inserted:
+            cur.execute(
+                """
+                INSERT INTO audit_events (
+                    username,
+                    event_type,
+                    target_resource,
+                    details
+                )
+                SELECT
+                    'system',
+                    'SEED_INIT',
+                    'database',
+                    'Seeded 16 synthetic NEXORA employee records and user accounts'
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM audit_events
+                    WHERE username = 'system'
+                      AND event_type = 'SEED_INIT'
+                      AND target_resource = 'database'
+                )
                 """
             )
-        finally:
-            cur.execute("SELECT pg_advisory_unlock(783451)")
